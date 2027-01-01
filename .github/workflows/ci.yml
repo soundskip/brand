@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check artwork and local links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, struct
+          import xml.etree.ElementTree as XML
+
+          for doc in Path('.').glob('*.md'):
+              for link in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
+                  if not link.startswith(('https://', '#')):
+                      assert Path(link.split('#')[0]).is_file(), link
+
+          for path in Path('.').rglob('*.svg'):
+              root = XML.parse(path).getroot()
+              assert root.tag == '{http://www.w3.org/2000/svg}svg', path
+              assert 'viewBox' in root.attrib, path
+
+          for path in [*Path('art').glob('social*.png'), *Path('art/github').glob('*.png')]:
+              data = path.read_bytes()
+              assert data.startswith(b'\x89PNG\r\n\x1a\n'), path
+              assert struct.unpack('>II', data[16:24]) == (1280, 640), path
+              assert len(data) < 1_000_000, path
+          PY
