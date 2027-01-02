@@ -14,7 +14,7 @@ Use “Soundskip helps podcast players skip ads” when a reader needs a short i
 
 ## Logo
 
-Use the [full-color logo](logos/soundskip.svg) on Ink for the first appearance of the name. The SVG contains the lettering as outlines. Don't type out the name to recreate it.
+Use the [full-color logo](logos/soundskip.svg) on Ink or the near-black interface background for the first appearance of the name. The SVG contains the lettering as outlines. Don't type out the name to recreate it.
 
 | Placement | Artwork | Minimum display width |
 | --- | --- | ---: |
@@ -31,12 +31,12 @@ For an image that identifies the project, use `alt="Soundskip"`. If adjacent tex
 
 ## Color
 
-Start with Ink and Paper. Use Mist for the arrow and active controls. Reserve Sand for the dot or a small detail that deserves attention.
+For banners, badges and other artwork, start with Ink and Paper. For the editor and website, use the [interface palette](#app-and-website). Use Mist for the arrow and active controls. Reserve Sand for the dot or a small detail that deserves attention.
 
 | Color | Hex | CSS variable | Role |
 | --- | --- | --- | --- |
-| Ink | `#080F18` | `--soundskip-ink` | Page background, lettering on light surfaces |
-| Deep | `#1D3043` | `--soundskip-deep` | Player panels, wave backgrounds |
+| Ink | `#080F18` | `--soundskip-ink` | Artwork backgrounds, lettering on light surfaces |
+| Deep | `#1D3043` | `--soundskip-deep` | Backgrounds for decorative waves |
 | Slate | `#344C64` | `--soundskip-slate` | Decorative strokes on Deep |
 | Mist | `#8EA9C1` | `--soundskip-mist` | Arrow, links, active controls |
 | Sand | `#D2BB99` | `--soundskip-sand` | Dot, small accents |
@@ -54,14 +54,22 @@ These ratios apply to solid colors at full opacity. Use Ink for text on a Mist b
 
 Underline links within paragraphs. Pair changes in color with a label or a shape so listeners can recognize the current state without relying on color.
 
+## App and website
+
+Use a near-black background (`#090A0A`) for both the app and the website. Group related controls on charcoal (`#171819`) and show the selected row on `#242627`. Let podcast covers supply most of the color in the library.
+
+Use **DM Sans** for the interface and documentation. Start with 700 for headings, 600 for episode names and 500 for controls. Use 400 or 500 for longer passages. Keep the lettering in the logo intact. The [interface variables](tokens.css) start with `--soundskip-ui-`.
+
+In the editor, draw the original audio in muted blue (`#8EA2B2`) and the selected range in light sand (`#DFCAA9`). Mark both ends with handles and show editable timestamps. Use the same colors in website examples, with labels and times so readers can follow the comparison without relying on color.
+
 ## Typography
 
-Use **Fraunces Semibold** for titles and **DM Sans Medium** for reading and interaction. Use sentence case for headings and controls. Leave podcast and episode names as the publisher wrote them.
+For artwork, use **Fraunces Semibold** for titles and **DM Sans Medium** for reading and interaction. Use sentence case for headings and controls. Leave podcast and episode names as the publisher wrote them.
 
 | Use | Family and weight | Starting size / line height |
 | --- | --- | --- |
-| Page title | Fraunces 600 | 36 / 40 px |
-| Section or episode title | Fraunces 600 | 24 / 32 px |
+| Artwork title | Fraunces 600 | 36 / 40 px |
+| Artwork subtitle | Fraunces 600 | 24 / 32 px |
 | Body and controls | DM Sans 500 | 16 / 28 px |
 | Timestamps and metadata | DM Sans 500 | 14 / 20 px |
 

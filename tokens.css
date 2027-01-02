@@ -9,4 +9,16 @@
   --soundskip-heading-weight: 600;
   --soundskip-body: "DM Sans", system-ui, sans-serif;
   --soundskip-body-weight: 500;
+
+  --soundskip-ui-background: #090A0A;
+  --soundskip-ui-panel: #171819;
+  --soundskip-ui-selected: #242627;
+  --soundskip-ui-title: #F2F1ED;
+  --soundskip-ui-text: #D9DBDB;
+  --soundskip-ui-muted: #A0A3A2;
+  --soundskip-ui-link: #ACBFD0;
+  --soundskip-ui-wave: #8EA2B2;
+  --soundskip-ui-cut: #DFCAA9;
+  --soundskip-ui-font: var(--soundskip-body);
+  --soundskip-ui-title-weight: 700;
 }
